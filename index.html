@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Love</title>
+    <style>
+        /* Reset and Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+        }
+        
+        body {
+            background: pink;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+        }
+        
+        /* Main Container */
+        .container {
+            width: 100%;
+            max-width: 95%;
+            min-height: 85vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            padding: 0;
+        }
+        
+        /* Page Styles */
+        .page {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 25px 20px;
+            overflow-y: auto;
+        }
+        
+        .page.active {
+            display: flex;
+        }
+        
+        .page-1 {
+            background: linear-gradient(rgba(255, 182, 193, 0.9), rgba(255, 182, 193, 0.8));
+        }
+        
+        .page-2 {
+            background: linear-gradient(rgba(255, 182, 193, 0.9), rgba(255, 182, 193, 0.8));
+        }
+        
+        /* Heart Icon */
+        .heart {
+            font-size: 50px;
+            color: #ff4d6d;
+            margin: 20px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        /* Text Styles */
+        .main-title {
+            font-size: 24px;
+            color: #8a2a53;
+            margin: 15px 0;
+            line-height: 1.4;
+            padding: 0 10px;
+            font-weight: 600;
+        }
+        
+        /* Love Boxes */
+        .love-boxes {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            margin: 25px 0;
+            padding: 0 10px;
+        }
+        
+        .love-box {
+            background: white;
+            padding: 25px 15px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .love-box i {
+            font-size: 35px;
+            color: #ff4d6d;
+            margin-bottom: 10px;
+        }
+        
+        .love-box h3 {
+            font-size: 22px;
+            color: #ff2e4d;
+            margin-bottom: 8px;
+        }
+        
+        .love-box p {
+            font-size: 16px;
+            color: #666;
+            font-style: italic;
+        }
+        
+        /* BUTTONS - FIXED FOR MOBILE */
+        .button-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 30px 0 20px 0;
+            padding: 0 20px;
+        }
+        
+        .btn {
+            width: 90%;
+            max-width: 350px;
+            padding: 22px 20px;
+            font-size: 20px;
+            border: none;
+            border-radius: 50px;
+            margin: 12px 0;
+            font-weight: bold;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            min-height: 60px;
+        }
+        
+        /* Next Button */
+        #nextBtn {
+            background: linear-gradient(to right, #ff4d6d, #ff758c);
+            color: white;
+            margin-top: 10px;
+        }
+        
+        /* Yes Button - BIG AND VISIBLE */
+        #yesBtn {
+            background: linear-gradient(to right, #4CAF50, #66bb6a);
+            color: white;
+            font-size: 22px;
+            padding: 24px 20px;
+            transition: all 0.5s ease;
+            z-index: 10;
+            position: relative;
+        }
+        
+        /* No Button - BIG AND VISIBLE */
+        #noBtn {
+            background: linear-gradient(to right, #f44336, #ef5350);
+            color: white;
+            font-size: 20px;
+            padding: 22px 20px;
+            position: relative;
+        }
+        
+        /* Girlfriend Name */
+        .girlfriend-name {
+            font-size: 42px;
+            color: #ff2e4d;
+            font-family: 'Dancing Script', cursive;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        
+        /* Question Box */
+        .question-box {
+            background: white;
+            padding: 25px 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .question {
+            font-size: 22px;
+            color: #8a2a53;
+            font-weight: 600;
+        }
+        
+        /* Click Counter */
+        .click-info {
+            font-size: 16px;
+            color: #8a2a53;
+            background: rgba(255,255,255,0.8);
+            padding: 12px 20px;
+            border-radius: 20px;
+            margin-top: 15px;
+            text-align: center;
+            max-width: 90%;
+        }
+        
+        /* Celebration Page */
+        .celebration {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            padding: 30px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+        }
+        
+        .celebration.active {
+            display: flex;
+        }
+        
+        .celebration h1 {
+            font-size: 32px;
+            color: #8a2a53;
+            margin-bottom: 20px;
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .celebration .heart {
+            font-size: 80px;
+            margin: 20px 0;
+        }
+        
+        .celebration p {
+            font-size: 18px;
+            color: #8a2a53;
+            margin: 15px 0;
+            line-height: 1.5;
+        }
+        
+        #restartBtn {
+            background: linear-gradient(to right, #4CAF50, #66bb6a);
+            color: white;
+            padding: 20px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            margin-top: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            width: 80%;
+            max-width: 300px;
+        }
+        
+        /* Animations */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 480px) {
+            .container {
+                min-height: 90vh;
+                max-width: 100%;
+                border-radius: 15px;
+            }
+            
+            .page {
+                padding: 20px 15px;
+            }
+            
+            .main-title {
+                font-size: 22px;
+            }
+            
+            .heart {
+                font-size: 45px;
+            }
+            
+            .love-box {
+                padding: 20px 15px;
+            }
+            
+            .love-box h3 {
+                font-size: 20px;
+            }
+            
+            .love-box p {
+                font-size: 15px;
+            }
+            
+            .girlfriend-name {
+                font-size: 36px;
+            }
+            
+            .question {
+                font-size: 20px;
+            }
+            
+            .btn {
+                padding: 20px;
+                font-size: 18px;
+                min-height: 55px;
+            }
+            
+            #yesBtn {
+                font-size: 20px;
+                padding: 22px 20px;
+            }
+            
+            #noBtn {
+                font-size: 18px;
+                padding: 20px 20px;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .main-title {
+                font-size: 20px;
+            }
+            
+            .girlfriend-name {
+                font-size: 32px;
+            }
+            
+            .question {
+                font-size: 18px;
+            }
+            
+            .btn {
+                padding: 18px;
+                font-size: 17px;
+            }
+        }
+        
+        /* Landscape Mode */
+        @media (max-height: 600px) and (orientation: landscape) {
+            .container {
+                min-height: 95vh;
+                max-width: 90%;
+            }
+            
+            .page {
+                padding: 15px 20px;
+                justify-content: flex-start;
+            }
+            
+            .love-boxes {
+                flex-direction: row;
+                margin: 15px 0;
+            }
+            
+            .love-box {
+                padding: 15px 10px;
+            }
+            
+            .love-box h3 {
+                font-size: 18px;
+            }
+            
+            .love-box p {
+                font-size: 14px;
+            }
+            
+            .button-container {
+                flex-direction: row;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 45%;
+                padding: 18px;
+                margin: 5px 0;
+            }
+        }
+        
+        /* Button active states */
+        .btn:active {
+            transform: scale(0.95);
+            opacity: 0.9;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Page 1 -->
+        <div class="page page-1 active" id="page1">
+            <div class="heart">
+                <i class="fas fa-heart"></i>
+            </div>
+            
+            <h1 class="main-title">When I saw you, I told myself that I will love you 3 times:</h1>
+            
+            <div class="love-boxes">
+                <div class="love-box">
+                    <i class="fas fa-history"></i>
+                    <h3>Yesterday</h3>
+                    <p>Because you gave meaning to my past</p>
+                </div>
+                
+                <div class="love-box">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>Today</h3>
+                    <p>Because you are the joy in my present</p>
+                </div>
+                
+                <div class="love-box">
+                    <i class="fas fa-calendar-plus"></i>
+                    <h3>Tomorrow</h3>
+                    <p>Because I want to build a future with you</p>
+                </div>
+            </div>
+            
+            <div class="button-container">
+                <button class="btn" id="nextBtn">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Page 2 -->
+        <div class="page page-2" id="page2">
+            <div class="heart">
+                <i class="fas fa-heart"></i>
+            </div>
+            
+            <h1 class="main-title">So my little</h1>
+            <div class="girlfriend-name" id="girlfriendName">Sheyla</div>
+            <h1 class="main-title">will you be mine forever?</h1>
+            
+            <div class="question-box">
+                <div class="question" id="questionText">Will you be my forever love?</div>
+            </div>
+            
+            <div class="button-container">
+                <button class="btn" id="yesBtn">
+                    YES! <i class="fas fa-heart"></i>
+                </button>
+                <button class="btn" id="noBtn">
+                    No
+                </button>
+            </div>
+            
+            <div class="click-info" id="clickInfo">
+                She hasn't clicked "No" yet... hopefully she won't!
+            </div>
+        </div>
+        
+        <!-- Celebration Page -->
+        <div class="celebration" id="celebrationPage">
+            <h1>She said YES!</h1>
+            <div class="heart">
+                <i class="fas fa-heart"></i>
+            </div>
+            <p>You've made me the happiest person in the world!</p>
+            <p>I promise to love you yesterday, today, and forever!</p>
+            <button id="restartBtn">
+                Relive the Moment <i class="fas fa-redo"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+        const celebrationPage = document.getElementById('celebrationPage');
+        const nextBtn = document.getElementById('nextBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const questionText = document.getElementById('questionText');
+        const clickInfo = document.getElementById('clickInfo');
+        const girlfriendName = document.getElementById('girlfriendName');
+        
+        // Variables
+        let noClickCount = 0;
+        const noButtonTexts = [
+            "No",
+            "Are you sure?",
+            "Think again...",
+            "Really sure?",
+            "Don't do this to me!",
+            "You're breaking my heart",
+            "Please reconsider",
+            "I'm gonna cry...",
+            "Last chance!",
+            "Okay, I give up :("
+        ];
+        
+        const questions = [
+            "Will you be my forever love?",
+            "Are you sure about that?",
+            "But we're perfect together!",
+            "Think of all our memories...",
+            "I'll love you even more!",
+            "My heart is breaking...",
+            "Please say yes?",
+            "I'll make you the happiest!",
+            "One last chance to say yes!",
+            "Okay, I'll accept your decision..."
+        ];
+        
+        // Yes button size multipliers for mobile
+        const yesButtonSizes = [1, 1.2, 1.4, 1.6, 1.8, 2.0, 2.3, 2.6, 3.0, 3.5];
+        
+        // Initialize
+        function init() {
+            // Set girlfriend's name (change this to your girlfriend's name)
+            girlfriendName.textContent = "Sheyla";
+            
+            // Make sure buttons are visible
+            adjustButtonSizes();
+            
+            // Add touch/click events
+            setupEvents();
+            
+            // Handle window resize
+            window.addEventListener('resize', adjustButtonSizes);
+        }
+        
+        // Make buttons properly sized for mobile
+        function adjustButtonSizes() {
+            const isMobile = window.innerWidth <= 768;
+            
+            if (isMobile) {
+                // Ensure buttons have minimum size for mobile
+                const buttons = document.querySelectorAll('.btn');
+                buttons.forEach(btn => {
+                    btn.style.minHeight = '55px';
+                    btn.style.fontSize = '20px';
+                    btn.style.padding = '20px';
+                });
+                
+                // Make Yes button more prominent
+                yesBtn.style.fontSize = '22px';
+                yesBtn.style.fontWeight = 'bold';
+            }
+        }
+        
+        // Setup all event listeners
+        function setupEvents() {
+            // Next button
+            nextBtn.addEventListener('click', function() {
+                page1.classList.remove('active');
+                setTimeout(() => {
+                    page2.classList.add('active');
+                }, 300);
+            });
+            
+            // Yes button
+            yesBtn.addEventListener('click', function() {
+                // Celebration effect
+                this.style.animation = 'heartbeat 0.8s ease 3';
+                
+                setTimeout(() => {
+                    page2.classList.remove('active');
+                    celebrationPage.classList.add('active');
+                }, 1000);
+            });
+            
+            // No button
+            noBtn.addEventListener('click', function() {
+                noClickCount++;
+                
+                // Update no button text
+                const textIndex = Math.min(noClickCount - 1, noButtonTexts.length - 1);
+                noBtn.innerHTML = noButtonTexts[textIndex] + (noClickCount > 3 ? ' <i class="fas fa-frown"></i>' : '');
+                
+                // Update question text
+                const questionIndex = Math.min(noClickCount - 1, questions.length - 1);
+                questionText.textContent = questions[questionIndex];
+                
+                // Make yes button bigger
+                const sizeIndex = Math.min(noClickCount - 1, yesButtonSizes.length - 1);
+                const scale = yesButtonSizes[sizeIndex];
+                yesBtn.style.transform = `scale(${scale})`;
+                
+                // Update click info
+                clickInfo.textContent = `She clicked "No" ${noClickCount} time${noClickCount > 1 ? 's' : ''}... Don't give up!`;
+                
+                // If max clicks reached
+                if (noClickCount >= noButtonTexts.length) {
+                    noBtn.disabled = true;
+                    noBtn.innerHTML = 'Okay :( <i class="fas fa-heart-broken"></i>';
+                    noBtn.style.background = '#999';
+                    noBtn.style.cursor = 'not-allowed';
+                    
+                    // Make yes button really big
+                    yesBtn.style.transform = 'scale(3.5)';
+                    yesBtn.style.zIndex = '100';
+                    
+                    questionText.textContent = "Please click YES! You're my everything!";
+                    questionText.style.color = '#ff0000';
+                    questionText.style.fontWeight = 'bold';
+                } else {
+                    // Move no button randomly (only on larger screens)
+                    if (window.innerWidth > 768) {
+                        moveNoButtonRandomly();
+                    }
+                }
+            });
+            
+            // Restart button
+            restartBtn.addEventListener('click', function() {
+                // Reset everything
+                celebrationPage.classList.remove('active');
+                page1.classList.add('active');
+                
+                // Reset variables
+                noClickCount = 0;
+                
+                // Reset buttons
+                noBtn.disabled = false;
+                noBtn.innerHTML = 'No';
+                noBtn.style.background = 'linear-gradient(to right, #f44336, #ef5350)';
+                noBtn.style.cursor = 'pointer';
+                noBtn.style.position = 'static';
+                
+                yesBtn.style.transform = 'scale(1)';
+                yesBtn.style.animation = '';
+                yesBtn.style.zIndex = '10';
+                
+                questionText.textContent = "Will you be my forever love?";
+                questionText.style.color = '';
+                questionText.style.fontWeight = '';
+                
+                clickInfo.textContent = "She hasn't clicked 'No' yet... hopefully she won't!";
+            });
+        }
+        
+        // Move no button randomly (for desktop/larger screens)
+        function moveNoButtonRandomly() {
+            const container = document.querySelector('.container');
+            const containerRect = container.getBoundingClientRect();
+            
+            // Calculate safe area (avoid edges)
+            const safePadding = 30;
+            const maxX = containerRect.width - noBtn.offsetWidth - safePadding;
+            const maxY = containerRect.height - noBtn.offsetHeight - safePadding;
+            
+            // Only move if there's enough space
+            if (maxX > 50 && maxY > 50) {
+                const randomX = safePadding + Math.random() * maxX;
+                const randomY = safePadding + Math.random() * maxY;
+                
+                noBtn.style.position = 'absolute';
+                noBtn.style.left = randomX + 'px';
+                noBtn.style.top = randomY + 'px';
+            }
+        }
+        
+        // Initialize when page loads
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
